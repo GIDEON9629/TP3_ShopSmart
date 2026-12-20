@@ -49,3 +49,12 @@ Chaque lancement ajoute trois lignes. Pour une base existante, appliquer db/sche
 9. Pour Apple Pay, créer PaiementApplePay et enregistrer son code dans la Map du gestionnaire. La méthode traiterCommande et les trois modes actuels restent inchangés. Cela illustre le principe ouvert/fermé.
 10. Une formule paramétrée suffit pour les catégories. Les paiements ont chacun une procédure distincte, ce qui justifie une interface commune.
 11. CommandeRepository centralise la connexion et la requête. Un changement de moteur se limite ainsi à la persistance. Pour tester le gestionnaire sans base, on pourrait injecter le dépôt par constructeur et fournir un double de test.
+
+## Vérification avant et après
+
+Les deux versions ont été lancées sur MySQL 8 dans une base de test vide à chaque passage. Seul le port de connexion du programme initial a été adapté. Les 30 lignes de console correspondent et les trois enregistrements sont identiques hors horodatage généré par MySQL.
+
+| Version | Console et résultat SQL | Transcription |
+|---|---|---|
+| Initiale | [Rendu](verification/original.png) | [Texte brut](verification/original.txt) |
+| Finale | [Rendu](verification/final.png) | [Texte brut](verification/final.txt) |
