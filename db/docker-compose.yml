@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: shopsmart_tp
+      MYSQL_USER: shopsmart
+      MYSQL_PASSWORD: ${SHOPSMART_PASSWORD:?Définir SHOPSMART_PASSWORD}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - shopsmart_tp_data:/var/lib/mysql
+volumes:
+  shopsmart_tp_data:

@@ -1,0 +1,7 @@
+build/
+*.class
+*.jar
+.env
+mysql-connector-j-*/
+legacy/
+test/
